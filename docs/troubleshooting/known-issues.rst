@@ -2,7 +2,7 @@
 Known Issues
 ============
 
-:Last updated: 2026-11-19
+:Last updated: 2026-12-08
 
 .. _known-issue-wrong-version:
 
@@ -10,6 +10,13 @@ Known Issues
    :heading-level: 2
 
 At the bottom of UI pages, LOCKSS 2.0.92-beta2 incorrectly displays "LOCKSS 2.0.91-beta2". You can see the correct version number by running ``scripts/installer-version`` from the :ref:`LOCKSS Installer Directory`, and this correct version number is echoed near the top of the output of other scripts like ``scripts/start-lockss``.
+
+.. _known-issue-large-metadata-updates:
+
+.. rubric:: Performance during large metadata updates may be slow
+   :heading-level: 2
+
+Updates to subscriptions, and access to content when COUNTER reports are enabled, may be slow while large metadata updates are occurring.
 
 .. _known-issue-peer-links:
 

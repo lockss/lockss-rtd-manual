@@ -7,6 +7,81 @@ Release Notes
 .. _latest:
 
 -------------------
+LOCKSS 2.0.93-beta2
+-------------------
+
+:Released: 2026-12-08
+
+LOCKSS 2.0.93-beta2 is a bugfix release of LOCKSS 2.0-beta2, focused on migration performance and correctness.
+
+.. rubric:: Release Notes
+
+*  **Repository**
+
+   *  The ``/payload`` endpoint no longer requires the ``includeContent=always`` parameter.
+
+   *  Numerous performance improvements and fixes to the Artifact Index database.
+
+   *  Reindexing requested or required at startup (rare) is faster thanks to threading.
+
+   *  Conflicts encountered during reindexing (duplicate artifacts in WARC files) are now reported, and resolved in a predictable manner, controllable with ``org.lockss.repo.index.reindex.versionConflictResolution``.
+
+   *  Reindexing can be safely aborted and restarted.
+
+   *  Transient errors in the indexing (``finishBulk``) step during migration are handled more cleanly and retried.
+
+   *  AU size data could be wrong after a reindex.
+
+   *  The list of available cryptographic algorithms returned from the ``/checksumalgorithms`` endpoint is now complete at startup.
+
+*  **Installer**
+
+   *  ``upgrade-to-beta2`` fixes the problem where persistent volume mounts were not properly updated during an upgrade from an interim 2.0.90-beta2 installation.
+
+*  **Security**
+
+   *  The ``lockss-spring`` based Docker image used by LOCKSS components is upgraded to Eclipse Temurin 17.0.21.1, which is fixed with respect to :doc:`lockss-portal:security/cve-2026-114938`.
+
+
+*  **Miscellaneous**
+
+   *  Performance improvements in AU state storage thanks to fine-grained locks.
+
+   *  Named AUs are better integrated. In particular, they can be added from the UI like regular AUs.
+
+   * HashCUS no longer erroneously stores, nor accesses an existing, local hash.
+
+   *  A new ``ArticleCountChanged`` alert is raised when a full AU metadata reindex changes an AU's article count.
+
+   *  HTTP 308 response was not recognized by the proxy as a redirect.
+
+   *  The Jetty version number is now suppressed in all responses.
+
+.. rubric:: Component Versions
+
+LOCKSS 2.0.93-beta2 consists of a configurable set of the following components:
+
+*  `LOCKSS Installer <https://github.com/lockss/lockss-installer>`_ version 2.0.93-beta2
+
+*  `LOCKSS Repository Service <https://github.com/lockss/laaws-repository-service>`_ version 2.16.1
+
+*  `LOCKSS Configuration Service <https://github.com/lockss/laaws-configservice>`_ version 2.10.1
+
+*  `LOCKSS Poller Service <https://github.com/lockss/laaws-poller>`_ version 2.8.1
+
+*  `LOCKSS Crawler Service <https://github.com/lockss/laaws-crawler-service>`_ version 1.2.1
+
+*  `LOCKSS Metadata Service <https://github.com/lockss/laaws-metadataservice>`_ version 2.8.1
+
+*  `LOCKSS SOAP Compatibility Service <https://github.com/lockss/laaws-soap-service>`_ version 1.6.1
+
+*  `PostgreSQL <https://www.postgresql.org/>`_ version 14.7 (14.7-alpine container)
+
+*  `Pywb <https://github.com/webrecorder/pywb>`_ version 2.8.3 (custom 2.8.3-1 container)
+
+*  `OpenWayback <https://github.com/iipc/openwayback>`_ version 2.4.1 (unreleased post-2.4.0 build, custom 2.4.1-2 container)
+
+-------------------
 LOCKSS 2.0.92-beta2
 -------------------
 
@@ -18,13 +93,13 @@ LOCKSS 2.0.92-beta2 is a security release of LOCKSS 2.0-beta2.
 
 *  **Security**.
 
-   *  Add the ``-XX:-UseBASE64Intrinsics`` mitigation for CVE-2026-114938 ("Java4Shell") to Java 17 invocations.
+   *  Add the ``-XX:-UseBASE64Intrinsics`` mitigation for :doc:`lockss-portal:security/cve-2026-114938` to Java 17 invocations.
 
 .. rubric:: Component Versions
 
-LOCKSS 2.0.91-beta2 consists of a configurable set of the following components:
+LOCKSS 2.0.92-beta2 consists of a configurable set of the following components:
 
-*  `LOCKSS Installer <https://github.com/lockss/lockss-installer>`_ version 2.0.91-beta2
+*  `LOCKSS Installer <https://github.com/lockss/lockss-installer>`_ version 2.0.92-beta2
 
 *  `LOCKSS Repository Service <https://github.com/lockss/laaws-repository-service>`_ version 2.16.0
 
