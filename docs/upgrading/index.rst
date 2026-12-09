@@ -118,11 +118,11 @@ To upgrade to LOCKSS |LATEST_PATCH|, follow these steps:
 
    .. note::
 
-      LOCKSS 2.0-beta2 now uses PostgreSQL for its artifact index, which needs to be populated upon the first startup by examining all artifacts in storage. This initial inventory may take a long time, proportional to the amount of preserved content.
-
-As you use the Web user interface, you may note that LOCKSS 2.0.92-beta2 displays the wrong version number in the footer of pages. This is a :doc:`known issue </troubleshooting/known-issues>`; see :ref:`known-issue-wrong-version`.
+      LOCKSS 2.0-beta2 now uses PostgreSQL for its artifact index, which needs to be populated upon the first startup by examining all artifacts in storage. This initial inventory may take a long time (proportional to the amount of preserved content, possibly hours or days). During this time, the Repository line in the Overview pages will display ``null full`` instead of the expected percentage.
 
 ----
+
+.. rubric:: Footnotes
 
 .. [#fnfetcher]
 

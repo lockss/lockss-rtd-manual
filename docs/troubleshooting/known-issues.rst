@@ -2,14 +2,7 @@
 Known Issues
 ============
 
-:Last updated: 2026-12-08
-
-.. _known-issue-wrong-version:
-
-.. rubric:: LOCKSS 2.0.92-beta2 UI displays the wrong version number
-   :heading-level: 2
-
-At the bottom of UI pages, LOCKSS 2.0.92-beta2 incorrectly displays "LOCKSS 2.0.91-beta2". You can see the correct version number by running ``scripts/installer-version`` from the :ref:`LOCKSS Installer Directory`, and this correct version number is echoed near the top of the output of other scripts like ``scripts/start-lockss``.
+:Last updated: 2026-12-09
 
 .. _known-issue-large-metadata-updates:
 
@@ -82,3 +75,12 @@ The ``stdout`` log files of the various LOCKSS service containers contain the fo
    /usr/local/bin/docker-entrypoint: line 374: can't create /var/run/docker-entrypoint.pid: Permission denied
 
 This is harmless and will be addressed in the a future release of the system.
+
+.. _known-issue-wrong-version:
+
+.. rubric:: LOCKSS 2.0.92-beta2 UI displays the wrong version number
+   :heading-level: 2
+
+At the bottom of UI pages, LOCKSS 2.0.92-beta2 incorrectly displays "LOCKSS 2.0.91-beta2". You can see the correct version number by running ``scripts/installer-version`` from the :ref:`LOCKSS Installer Directory`, and this correct version number is echoed near the top of the output of other scripts like ``scripts/start-lockss``.
+
+This is fixed in LOCKSS 2.0.93-beta2.
