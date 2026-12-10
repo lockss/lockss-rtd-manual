@@ -40,7 +40,7 @@ LOCKSS 2.0.93-beta2 is a bugfix release of LOCKSS 2.0-beta2, focused on migratio
 
 *  **Security**
 
-   *  The ``lockss-spring`` based Docker image used by LOCKSS components is upgraded to Eclipse Temurin 17.0.21.1, which is fixed with respect to :doc:`lockss-portal:security/cve-2026-114938`.
+   *  The ``lockss-spring`` base Docker image used by LOCKSS components is upgraded to Eclipse Temurin 17.0.21.1, which is fixed with respect to :ref:`cve-2026-114938`.
 
 
 *  **Miscellaneous**
@@ -93,7 +93,7 @@ LOCKSS 2.0.92-beta2 is a security release of LOCKSS 2.0-beta2.
 
 *  **Security**.
 
-   *  Add the ``-XX:-UseBASE64Intrinsics`` mitigation for :doc:`lockss-portal:security/cve-2026-114938` to Java 17 invocations.
+   *  Add the ``-XX:-UseBASE64Intrinsics`` mitigation for :ref:`cve-2026-114938` to Java 17 invocations.
 
 .. rubric:: Component Versions
 
